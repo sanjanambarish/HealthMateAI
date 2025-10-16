@@ -53,16 +53,17 @@ export const PrescriptionUpload = ({ onBack }: PrescriptionUploadProps) => {
           setSimplifiedText(analysis.simplifiedExplanation);
           setIsProcessing(false);
           
+          const medicineCount = analysis.structuredData.medicines.length;
           toast({
-            title: "Prescription Processed Successfully",
-            description: "Your prescription has been read and simplified using Gemini Vision",
+            title: "Prescription Analyzed Successfully",
+            description: `Found ${medicineCount} medicine${medicineCount !== 1 ? 's' : ''} and created a detailed guide for you`,
           });
         } catch (error) {
           console.error('Error processing prescription:', error);
           setIsProcessing(false);
           toast({
             title: "Processing Failed",
-            description: "Failed to analyze prescription. Please try again.",
+            description: error instanceof Error ? error.message : "Failed to analyze prescription. Please try again.",
             variant: "destructive",
           });
         }

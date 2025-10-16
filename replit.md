@@ -73,6 +73,26 @@ npm run build
 ```
 
 ## Recent Changes
+- **2025-10-16**: Enhanced Gemini Vision Analysis
+  - Significantly improved prescription and medical report analysis
+  - Enhanced extraction capabilities:
+    - Complete medicine details: name, generic name, dosage, strength, frequency, timing
+    - Food timing (before/after/with food)
+    - Duration and special instructions
+    - Medicine purpose and usage guidelines
+  - Added support for:
+    - Doctor and clinic information extraction
+    - Diagnosis/condition detection
+    - Lab test recommendations
+    - Follow-up appointment dates
+    - Special instructions and warnings
+  - Improved simplification with:
+    - Patient-friendly language and explanations
+    - Helpful tips and reminders
+    - Emoji-based visual organization
+    - Step-by-step medicine guidance
+  - Uses Gemini 2.5 Pro with structured JSON schema for accurate data extraction
+
 - **2025-10-16**: Gemini Vision Integration
   - Integrated Google Gemini Vision API for prescription reading
   - Replaced mock OCR with real AI-powered prescription analysis
