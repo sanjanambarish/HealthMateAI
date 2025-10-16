@@ -40,53 +40,42 @@ export const PrescriptionUpload = ({ onBack }: PrescriptionUploadProps) => {
   const processImage = async (file: File) => {
     setIsProcessing(true);
     
-    // Simulate OCR processing
-    setTimeout(() => {
-      const mockExtracted = `
-Dr. Sharma's Clinic
-Patient: John Doe
-Date: ${new Date().toLocaleDateString()}
-
-Rx:
-1. Metformin 500mg - Take 1 tablet twice daily with meals
-2. Lisinopril 10mg - Take 1 tablet once daily in morning
-3. Atorvastatin 20mg - Take 1 tablet at bedtime
-4. Aspirin 81mg - Take 1 tablet daily
-
-Follow up in 3 months
-      `;
-      
-      const mockSimplified = `
-🏥 Your Prescription Summary:
-
-💊 Medicine 1: Metformin (For Diabetes)
-   • Take 1 pill, 2 times per day
-   • Take with breakfast and dinner
-   
-💊 Medicine 2: Lisinopril (For Blood Pressure)
-   • Take 1 pill in the morning
-   • Take on empty stomach
-   
-💊 Medicine 3: Atorvastatin (For Cholesterol)
-   • Take 1 pill at bedtime
-   • Avoid grapefruit juice
-   
-💊 Medicine 4: Aspirin (Blood Thinner)
-   • Take 1 small pill daily
-   • Take with food to protect stomach
-
-📅 Next Doctor Visit: In 3 months
-      `;
-
-      setExtractedText(mockExtracted);
-      setSimplifiedText(mockSimplified);
+    try {
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const imageBase64 = e.target?.result as string;
+          
+          const { analyzePrescriptionImage } = await import('@/lib/geminiVision');
+          const analysis = await analyzePrescriptionImage(imageBase64);
+          
+          setExtractedText(analysis.extractedText);
+          setSimplifiedText(analysis.simplifiedExplanation);
+          setIsProcessing(false);
+          
+          toast({
+            title: "Prescription Processed Successfully",
+            description: "Your prescription has been read and simplified using Gemini Vision",
+          });
+        } catch (error) {
+          console.error('Error processing prescription:', error);
+          setIsProcessing(false);
+          toast({
+            title: "Processing Failed",
+            description: "Failed to analyze prescription. Please try again.",
+            variant: "destructive",
+          });
+        }
+      };
+      reader.readAsDataURL(file);
+    } catch (error) {
       setIsProcessing(false);
-      
       toast({
-        title: "Prescription Processed Successfully",
-        description: "Your prescription has been read and simplified",
+        title: "Error",
+        description: "Failed to read image file",
+        variant: "destructive",
       });
-    }, 3000);
+    }
   };
 
   // Cleanup speech synthesis on component unmount

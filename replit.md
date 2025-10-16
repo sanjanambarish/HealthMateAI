@@ -21,7 +21,7 @@ HealthMate Sahaya is a multilingual health management application built with Rea
 - **Routing**: React Router v6
 - **State Management**: React Query (TanStack Query)
 - **Form Handling**: React Hook Form with Zod validation
-- **AI/ML**: Hugging Face Transformers
+- **AI/ML**: Google Gemini Vision for prescription reading, Hugging Face Transformers
 
 ### Directory Structure
 ```
@@ -39,6 +39,8 @@ HealthMate Sahaya is a multilingual health management application built with Rea
 │   │   └── LanguageContext.tsx
 │   ├── hooks/           # Custom React hooks
 │   ├── lib/             # Utilities
+│   │   ├── geminiVision.ts  # Gemini Vision for prescription analysis
+│   │   └── utils.ts
 │   ├── pages/           # Page components
 │   │   ├── Index.tsx
 │   │   └── NotFound.tsx
@@ -71,6 +73,13 @@ npm run build
 ```
 
 ## Recent Changes
+- **2025-10-16**: Gemini Vision Integration
+  - Integrated Google Gemini Vision API for prescription reading
+  - Replaced mock OCR with real AI-powered prescription analysis
+  - Added automatic text extraction, simplification, and medicine parsing
+  - Configured GEMINI_API_KEY in Replit Secrets
+  - Created `src/lib/geminiVision.ts` utility for prescription analysis
+
 - **2025-10-16**: Initial Replit setup
   - Configured Vite for Replit environment (port 5000, host 0.0.0.0)
   - Set up development workflow
